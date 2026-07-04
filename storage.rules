@@ -1,0 +1,17 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Foto produk: publik boleh lihat, hanya admin boleh upload
+    match /produk/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // Bukti transfer: siapa saja boleh upload (saat checkout),
+    // hanya admin (login) yang boleh membaca ulang lewat dashboard
+    match /bukti-transfer/{allPaths=**} {
+      allow read: if request.auth != null;
+      allow write: if true;
+    }
+  }
+}
